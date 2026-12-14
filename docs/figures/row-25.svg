@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="1200" height="595" viewBox="0 0 1200 595" role="img" aria-labelledby="title desc">
+<title id="title">How row 25 changes the cover</title>
+<desc id="desc">The queen at row 25, column 10 covers 26 gaps along three lines.
+With row 25 gone, queens at (18, 10) and (23, 12) cover those gaps.</desc>
+<defs>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+  <rect width="32" height="32" fill="#f3f7fa"/>
+  <path d="M0 0h16v16H0zM16 16h16v16H16z" fill="#dbe6ef"/>
+ </pattern>
+ <path id="queen" d="M-7 -5L-3 -2 0 -7 3 -2 7 -5 5 3H-5ZM-5 4H5V6H-5Z"/>
+ <path id="gap" d="M-4 -4L4 4M-4 4L4 -4" stroke="#ba3a19" stroke-width="3.5" stroke-linecap="round"/>
+ <g id="change"><circle r="10" stroke="white" stroke-width="1.5"/><use xlink:href="#queen" fill="white"/></g>
+</defs>
+<rect width="1200" height="595" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="14" fill="#162e49">
+<g transform="translate(46 116)">
+<text y="-71" font-size="29" font-weight="bold">Remove row 25</text>
+<text y="-40" font-size="21" fill="#ba3a19">15 queens remain  ·  26 gaps</text>
+<rect width="544" height="384" fill="url(#grid)" stroke="#abc0cc"/>
+<text x="8" y="-10" text-anchor="middle">1</text>
+<text x="72" y="-10" text-anchor="middle">5</text>
+<text x="152" y="-10" text-anchor="middle">10</text>
+<text x="232" y="-10" text-anchor="middle">15</text>
+<text x="312" y="-10" text-anchor="middle">20</text>
+<text x="392" y="-10" text-anchor="middle">25</text>
+<text x="472" y="-10" text-anchor="middle">30</text>
+<text x="536" y="-10" text-anchor="middle">34</text>
+<text x="-9" y="13" text-anchor="end">1</text>
+<text x="-9" y="77" text-anchor="end">5</text>
+<text x="-9" y="157" text-anchor="end">10</text>
+<text x="-9" y="237" text-anchor="end">15</text>
+<text x="-9" y="285" text-anchor="end">18</text>
+<text x="-9" y="317" text-anchor="end">20</text>
+<text x="-9" y="365" text-anchor="end">23</text>
+<text x="-9" y="381" text-anchor="end">24</text>
+<rect y="384" width="544" height="16" fill="#ffe5d7"/>
+<text x="-9" y="399" fill="#ba3a19" text-anchor="end">25</text>
+<path d="M0 384 H544" stroke="#ba3a19" stroke-dasharray="6 4"/>
+<path d="M8 248 L152 392 V8 M152 392 L536 8" fill="none" stroke="#ba3a19" stroke-width="3" opacity=".55"/>
+<use xlink:href="#queen" x="392" y="8"/>
+<use xlink:href="#queen" x="472" y="24"/>
+<use xlink:href="#queen" x="200" y="56"/>
+<use xlink:href="#queen" x="296" y="56"/>
+<use xlink:href="#queen" x="24" y="72"/>
+<use xlink:href="#queen" x="104" y="104"/>
+<use xlink:href="#queen" x="8" y="152"/>
+<use xlink:href="#queen" x="488" y="200"/>
+<use xlink:href="#queen" x="536" y="200"/>
+<use xlink:href="#queen" x="56" y="248"/>
+<use xlink:href="#queen" x="344" y="296"/>
+<use xlink:href="#queen" x="520" y="328"/>
+<use xlink:href="#queen" x="248" y="344"/>
+<use xlink:href="#queen" x="440" y="344"/>
+<use xlink:href="#queen" x="72" y="376"/>
+<use xlink:href="#gap" x="152" y="40"/>
+<use xlink:href="#gap" x="504" y="40"/>
+<use xlink:href="#gap" x="152" y="88"/>
+<use xlink:href="#gap" x="456" y="88"/>
+<use xlink:href="#gap" x="152" y="120"/>
+<use xlink:href="#gap" x="424" y="120"/>
+<use xlink:href="#gap" x="152" y="136"/>
+<use xlink:href="#gap" x="408" y="136"/>
+<use xlink:href="#gap" x="152" y="168"/>
+<use xlink:href="#gap" x="376" y="168"/>
+<use xlink:href="#gap" x="152" y="184"/>
+<use xlink:href="#gap" x="360" y="184"/>
+<use xlink:href="#gap" x="152" y="216"/>
+<use xlink:href="#gap" x="328" y="216"/>
+<use xlink:href="#gap" x="152" y="232"/>
+<use xlink:href="#gap" x="312" y="232"/>
+<use xlink:href="#gap" x="152" y="264"/>
+<use xlink:href="#gap" x="280" y="264"/>
+<use xlink:href="#gap" x="40" y="280"/>
+<use xlink:href="#gap" x="152" y="280"/>
+<use xlink:href="#gap" x="264" y="280"/>
+<use xlink:href="#gap" x="152" y="312"/>
+<use xlink:href="#gap" x="232" y="312"/>
+<use xlink:href="#gap" x="120" y="360"/>
+<use xlink:href="#gap" x="152" y="360"/>
+<use xlink:href="#gap" x="184" y="360"/>
+<use xlink:href="#change" x="152" y="392" fill="#ba3a19"/>
+</g>
+<g transform="translate(634 116)">
+<text y="-71" font-size="29" font-weight="bold">Add two queens</text>
+<text y="-40" font-size="21" fill="#006e61">17 queens cover all 816 squares</text>
+<rect width="544" height="384" fill="url(#grid)" stroke="#abc0cc"/>
+<text x="8" y="-10" text-anchor="middle">1</text>
+<text x="72" y="-10" text-anchor="middle">5</text>
+<text x="152" y="-10" text-anchor="middle">10</text>
+<text x="232" y="-10" text-anchor="middle">15</text>
+<text x="312" y="-10" text-anchor="middle">20</text>
+<text x="392" y="-10" text-anchor="middle">25</text>
+<text x="472" y="-10" text-anchor="middle">30</text>
+<text x="536" y="-10" text-anchor="middle">34</text>
+<text x="-9" y="13" text-anchor="end">1</text>
+<text x="-9" y="77" text-anchor="end">5</text>
+<text x="-9" y="157" text-anchor="end">10</text>
+<text x="-9" y="237" text-anchor="end">15</text>
+<text x="-9" y="285" text-anchor="end">18</text>
+<text x="-9" y="317" text-anchor="end">20</text>
+<text x="-9" y="365" text-anchor="end">23</text>
+<text x="-9" y="381" text-anchor="end">24</text>
+<path d="M152 8 V376 M40 280 H152 M120 360 H184 L536 8" fill="none" stroke="#006e61" stroke-width="3" opacity=".55"/>
+<use xlink:href="#queen" x="392" y="8"/>
+<use xlink:href="#queen" x="472" y="24"/>
+<use xlink:href="#queen" x="200" y="56"/>
+<use xlink:href="#queen" x="296" y="56"/>
+<use xlink:href="#queen" x="24" y="72"/>
+<use xlink:href="#queen" x="104" y="104"/>
+<use xlink:href="#queen" x="8" y="152"/>
+<use xlink:href="#queen" x="488" y="200"/>
+<use xlink:href="#queen" x="536" y="200"/>
+<use xlink:href="#queen" x="56" y="248"/>
+<use xlink:href="#queen" x="344" y="296"/>
+<use xlink:href="#queen" x="520" y="328"/>
+<use xlink:href="#queen" x="248" y="344"/>
+<use xlink:href="#queen" x="440" y="344"/>
+<use xlink:href="#queen" x="72" y="376"/>
+<circle cx="152" cy="40" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="504" cy="40" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="152" cy="88" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="456" cy="88" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="152" cy="120" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="424" cy="120" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="152" cy="136" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="408" cy="136" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="152" cy="168" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="376" cy="168" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="152" cy="184" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="360" cy="184" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="152" cy="216" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="328" cy="216" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="152" cy="232" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="312" cy="232" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="152" cy="264" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="280" cy="264" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="40" cy="280" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="264" cy="280" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="152" cy="312" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="232" cy="312" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="120" cy="360" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<circle cx="152" cy="360" r="4" fill="white" stroke="#006e61" stroke-width="2.5"/>
+<use xlink:href="#change" x="152" y="280" fill="#006e61"/>
+<use xlink:href="#change" x="184" y="360" fill="#006e61"/>
+</g>
+<g transform="translate(0 557)" font-size="18">
+<use xlink:href="#queen" x="55"/><text x="73" y="6">Fixed queen</text>
+<use xlink:href="#change" x="225" fill="#ba3a19"/><text x="245" y="6">Removed queen</text>
+<use xlink:href="#gap" x="430"/><text x="446" y="6">Gap</text>
+<use xlink:href="#change" x="644" fill="#006e61"/><text x="664" y="6">New queen</text>
+<circle cx="813" r="5" fill="white" stroke="#006e61" stroke-width="3"/><text x="830" y="6">Gap that a new queen covers</text>
+</g></g></svg>

@@ -1,71 +1,104 @@
-# Resumable Queen Domination SAT / MIP & Cube-and-Conquer Toolkit
+# Queen domination on 24 × 34 and 25 × 34 boards
 
-Built to test **$24 \times 34$ with $Q = 16$ queens** (and any general $M \times N, Q$ board) on your own machine—with **crash-safe, Ctrl+C-resumable checkpointing**—before ever spending money on cloud compute.
+**Can one more row reduce the number of queens we need?**
 
-## What's Inside
-- `generate_model.py`: Builds both a **line-variable DIMACS CNF** (Rostami & Bright geometric encoding) and a **CPLEX `.lp` MIP** file, with exact lossless reductions:
-  1. 172 auxiliary line variables (4-literal square covering clauses)
-  2. Exact $D_2$ symmetry breaking
-  3. Exact convex-perimeter line-collision cut ($r_{\text{occ}} + c_{\text{occ}} + d_{\text{occ}} + a_{\text{occ}} \ge M + N - 2$; for $24\times 34$, $\ge 56$)
-  4. Exact color-parity lower bounds (for $24\times 34, Q=16$: $4 \le q_W, q_B \le 12$)
-  5. Deterministic, shuffled geometric cube partition (`cubes.txt`) for unbiased Cube-and-Conquer sampling
-- `run_resumable.py`: Multi-process runner with per-cube atomic JSONL checkpointing (`progress.jsonl`), clean `Ctrl+C` shutdown, instant resume, independent solution verification, and live 12-core / 128-core runtime projections.
+We can cover a 25 × 34 board with 16 queens. Can we cover a 24 × 34 board with 16 queens too?
 
----
+**The question is open.** We have a cover with 17 queens on the smaller board.
+If 16 queens cannot cover it, the extra row lets us use fewer queens.
 
-## 1. Install a Free Solver (1 minute)
+[Why row 25 matters](#why-row-25-matters) · [Search progress](#search-progress) · [Check the results](#check-the-results) · [Run the solver](docs/running.md) · [Agent guide](AGENTS.md)
 
-Pick either Python packages (easiest) or native binaries:
+## The rule
+
+A queen covers its own square, its row, its column, and both diagonals.
+A **cover** is a set of queens that covers every square.
+Queens can attack each other.
+
+The **domination number** is the smallest number of queens in a cover.
+We write it as **γ(rows, columns)**.
+
+**Monotonicity** would mean that the minimum stays the same or increases when we add a row.
+We already know one exception.
+Bozóki, Gál, Marosi, and Weakley [found a drop from 6 to 5 queens](https://arxiv.org/pdf/1606.02060#page=4).
+
+| Board change | Before the extra row | After the extra row | What we know |
+| --- | --- | --- | --- |
+| 8 × 11 → 9 × 11 | 6 | 5 | Both numbers are exact. |
+| 24 × 34 → 25 × 34 | At most 17 | At most 16 | We have yet to prove either minimum. |
+
+## Why row 25 matters
+
+An extra row gives us more squares to cover. It also gives us new places to put a queen.
+
+In our [25 × 34 cover](evidence/covers.json), one queen is at **(25, 10)**.
+The first number is the row, from the top. The second is the column, from the left.
+Both start at 1.
+
+Remove row 25 and its queen. Keep the other 15 queens in place.
+This leaves **26 gaps**. A gap is a square with no cover. The gaps lie on three lines that meet just outside the smaller board.
+
+![Left board. The 26 gaps lie on column 10 and two diagonals through the removed queen. Right board. Two new queens cover all the gaps.](docs/figures/row-25.svg)
+
+**Can one queen cover all 26 gaps?**
+We tried all 801 free squares. The best positions, (11, 10) and (18, 17), each leave 11 gaps.
+This test keeps 15 queens fixed. A different set of 16 queens could still work.
+
+**How can we cover the board with 17 queens?** Keep the same 15 queens.
+
+1. Put a queen at **(18, 10)**. It covers column 10 and the gap at (18, 3).
+2. Put a queen at **(23, 12)**. It covers the long diagonal and the gap at (23, 8).
+
+The two short horizontal lines in the diagram show how the queens reach the two gaps on the short diagonal.
+
+## Search progress
+
+The [earlier search notes](docs/search.md#earlier-searches) give two more reasons to study this pair.
+
+- A search of 159 boards found only one possible drop in that group. It was this pair.
+- The search on 24 × 34 tried about 590 million steps with 16 queens.
+  It reached positions with one gap 550,629 times. It found no full cover.
+
+A search can miss a cover. To rule out all covers, we split the problem into cases.
+For each of eight outer rows and six outer columns, a case specifies whether it contains a queen.
+The solver calls a case **UNSAT** if it rules out every cover in that case.
+
+| Search on 24 × 34 with at most 16 queens | Total cases | Ruled out | Timeouts | Untried |
+| --- | ---: | ---: | ---: | ---: |
+| [All placements](evidence/runs/v1-general/progress.jsonl) | 16,384 | 78 | 22 | 16,284 |
+| [Only placements that stay the same after a 180° turn](evidence/runs/v1-half-turn/progress.jsonl) | 1,024 | 1,024 | 0 | 0 |
+
+**16,306 general cases remain open.** That includes the 22 cases that reached the time limit.
+The two searches use different cases. We cannot add their counts.
+The second search rules out covers with half-turn symmetry only.
+
+### What would settle the question?
+
+| Result on 24 × 34 | Conclusion |
+| --- | --- |
+| We rule out every cover with at most 16 queens. | Then **γ(24, 34) = 17 > γ(25, 34)**. The extra row reduces the minimum. |
+| We find a cover with at most 16 queens. | The smaller board needs at most 16. The larger board might need even fewer. |
+
+We can prove a drop without finding the exact minimum for 25 × 34.
+The cover with 16 queens already gives the upper bound we need.
+
+## Check the results
+
+Run this command from the repository root with Python 3. No solver is necessary.
 
 ```bash
-# Easiest — installs CaDiCaL 1.9.5 (SAT) and HiGHS (MIP) in one command:
-pip install python-sat highspy
+python3 tools/check_evidence.py
 ```
 
-*(Optional: for maximum speed, compile native `cadical` or `kissat` and put it on your `PATH`; `run_resumable.py` auto-detects CLI binaries first and falls back to `python-sat`.)*
+The check tests all **850** squares on the larger board and all **816** squares on the smaller board.
+It repeats the 801 trials and checks the case lists and result counts.
+It does not repeat the solver runs or verify a mathematical proof of each UNSAT result.
 
----
+## Continue the work
 
-## 2. Generate the Reduced $24 \times 34, Q = 16$ Models
+- [Local guide](docs/running.md) — Run a small test, read the logs, or resume a copy of the search.
+- [Search notes](docs/search.md) — See the evidence, the model versions, and the proposed next search.
+- [Agent guide](AGENTS.md) — Start here to change the code or continue the investigation.
+- [Solver programs](solver/) and [saved runs](evidence/runs/) — Keep new work in a separate `runs/` directory.
 
-```bash
-cd /home/gals/dev/queen_24x34
-python3 generate_model.py --M 24 --N 34 --Q 16 --mode lossless --cube-depth 14 --out work_24x34_Q16
-```
-
-You can also generate fast structured subspaces to certify in minutes–hours:
-- `--mode symmetric-180` ($180^\circ$ rotationally symmetric covers)
-- `--mode independent` (mutually non-attacking queens, $i(Q_{24 \times 34})$)
-- `--mode full-row-parity` (Case-2 slice: all 12 odd rows occupied)
-
----
-
-## 3. Run the Resumable Smoke Test (Stop & Resume Anytime!)
-
-### Step A — Quick Direct Checks (1 hour each, optional)
-```bash
-# Direct SAT (CaDiCaL / Kissat) for 1 hour:
-python3 run_resumable.py direct-sat --work work_24x34_Q16 --time-limit 3600
-
-# Direct MIP (HiGHS across 12 threads) for 1 hour:
-python3 run_resumable.py direct-mip --work work_24x34_Q16 --workers 12 --time-limit 3600
-```
-
-### Step B — Resumable Cube-and-Conquer Sampling (Recommended!)
-```bash
-# Sample 100 random cubes across 12 cores (120s per-cube timeout):
-python3 run_resumable.py sample-cubes \
-  --work work_24x34_Q16 \
-  --workers 12 \
-  --max-cubes 100 \
-  --cube-timeout 120
-```
-
-- **Stopping safely:** Press **`Ctrl+C`** once (or pass `--time-limit 7200` for a 2-hour session). Every completed cube is already flushed and `fsync`ed to `work_24x34_Q16/progress.jsonl`.
-- **Resuming later:** Run the **exact same command** again. It automatically skips all completed cubes and picks up where you left off.
-- **Checking live progress & cloud runtime forecast anytime:**
-  ```bash
-  python3 run_resumable.py status --work work_24x34_Q16
-  ```
-- **If a 16-queen solution is ever found:** All workers stop immediately, the solution is independently verified against all $24 \times 34 = 816$ squares, and the 1-indexed queen coordinates are saved to `work_24x34_Q16/FOUND_SOLUTION.json`.
-- **Scaling to the full proof** (if the forecast looks feasible!): just pass `--max-cubes 0` (meaning all cubes) and increase `--cube-timeout` with `--retry-timeouts` for any timed-out cubes.
+The current tools run on one computer. A separate brute-force program for local and cloud use is a future option.

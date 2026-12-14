@@ -525,7 +525,7 @@ def main():
     )
     p.add_argument("--cube-depth", type=int, default=14, help="Cube split depth (2^depth cubes, default: 14 => 16,384 cubes)")
     p.add_argument("--seed", type=int, default=2026, help="Deterministic shuffle seed for unbiased cube sampling")
-    p.add_argument("--out", type=str, default="work_24x34_Q16", help="Output directory")
+    p.add_argument("--out", type=str, default="runs/v1-general", help="Output directory")
     args = p.parse_args()
 
     out_dir = Path(args.out)

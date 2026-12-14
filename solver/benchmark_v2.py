@@ -12,6 +12,7 @@ Tests:
 import concurrent.futures
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -128,14 +129,16 @@ def run_batch(
 
 
 def main():
-    base_dir = Path("/home/gals/dev/queen_24x34")
-    v1_dir = base_dir / "work_24x34_Q16"
-    v2_half_dir = base_dir / "work_24x34_Q16_v2_half"
-    v2_lex_dir = base_dir / "work_24x34_Q16_v2_lex"
+    base_dir = Path(__file__).resolve().parents[1] / "evidence" / "runs"
+    v1_dir = base_dir / "v1-general"
+    v2_half_dir = base_dir / "v2-half-count"
+    v2_lex_dir = base_dir / "v2-lex-rc"
 
     cubes, baseline = load_v1_baseline(v1_dir)
-    kissat = os.path.expanduser("~/.local/bin/kissat")
-    cadical = os.path.expanduser("~/.local/bin/cadical")
+    kissat = shutil.which("kissat")
+    cadical = shutil.which("cadical")
+    if not kissat or not cadical:
+        raise SystemExit("Add both kissat and cadical to PATH before the benchmark.")
 
     # 12 representative cubes across R+=3, 4, 5 (v1 baseline sum = 10,815s, all UNSAT in v1!)
     bench12_ids = [1, 3, 0, 20, 5, 8, 9, 33, 71, 94, 66, 81]

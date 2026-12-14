@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local runs can contain costly checkpoints. Back them up outside Git.
+/runs/
+/work_*/

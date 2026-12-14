@@ -1,0 +1,5 @@
+# Keep the saved solver inputs and records byte for byte on all platforms.
+evidence/runs/** -text
+*.cnf -diff
+*.lp -diff
+cubes.txt -diff

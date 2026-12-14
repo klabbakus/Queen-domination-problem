@@ -373,7 +373,7 @@ def main():
     p.add_argument("--N", type=int, default=34)
     p.add_argument("--Q", type=int, default=16)
     p.add_argument("--sym-mode", choices=["half-count", "lex-rc"], default="half-count")
-    p.add_argument("--out", type=str, default="work_24x34_Q16_v2")
+    p.add_argument("--out", type=str, default="runs/v2")
     args = p.parse_args()
     meta = build_v2_cnf(args.M, args.N, args.Q, args.sym_mode, Path(args.out))
     print(f"Generated v2 {args.M}x{args.N} Q={args.Q} (sym={args.sym_mode}) in {args.out}:")

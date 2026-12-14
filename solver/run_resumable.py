@@ -341,7 +341,7 @@ def print_status(work_dir: Path) -> None:
 
     print(f"\n=== STATUS: {meta['M']}x{meta['N']} Q={meta['Q']} ({meta['mode']}) ===")
     print(f"Work dir       : {work_dir}")
-    print(f"Cubes finished : {len(done)} / {total_cubes} ({100.0 * len(done) / max(1, total_cubes):.2f}%)")
+    print(f"Cubes attempted: {len(done)} / {total_cubes} ({100.0 * len(done) / max(1, total_cubes):.2f}%)")
     print(f"  UNSAT        : {len(unsat_times)}")
     print(f"  TIMEOUT      : {len(to_times)}")
     print(f"  SAT          : {len(sat_recs)}")
@@ -361,7 +361,7 @@ def print_status(work_dir: Path) -> None:
     med_sec = statistics.median(all_times)
     p95 = sorted(all_times)[int(0.95 * (len(all_times) - 1))]
     total_cpu_hours_est = (mean_sec * total_cubes) / 3600.0
-    qualifier = " (LOWER BOUND — some cubes timed out!)" if to_times else ""
+    qualifier = " (rough estimate, includes timeouts)" if to_times else ""
 
     print(f"\nPer-cube timing (across {len(all_times)} sampled cubes):")
     print(f"  Mean   : {mean_sec:.3f} s")
@@ -371,8 +371,9 @@ def print_status(work_dir: Path) -> None:
     print(f"  Total CPU-hours      : {total_cpu_hours_est:,.1f} core-hours")
     print(f"  Wall time @ 12 cores : {total_cpu_hours_est / 12.0:,.1f} hours ({total_cpu_hours_est / 288.0:,.2f} days)")
     print(f"  Wall time @ 128 cores: {total_cpu_hours_est / 128.0:,.1f} hours ({total_cpu_hours_est / 3072.0:,.2f} days)")
-    if len(done) == total_cubes and not to_times and not sat_recs:
-        print("\n>>> ALL CUBES PROVED UNSAT! Exact proof complete: gamma > Q! <<<")
+    if (total_cubes > 0 and len(unsat_times) == total_cubes
+            and done.keys() == set(range(total_cubes))):
+        print(f"\nAll cubes returned UNSAT for mode '{meta['mode']}'.")
 
 
 # ---------------------------------------------------------------------------
@@ -563,7 +564,7 @@ def cmd_direct_sat(args) -> None:
             }, indent=2))
             print(f"SAT in {elapsed:.2f}s! Verified={ok} (uncov={uncov})\nQueens: {queens}")
         elif proc.returncode == 20:
-            print(f"UNSAT PROVED in {elapsed:.2f}s! (gamma({meta['M']}x{meta['N']}) > {meta['Q']})")
+            print(f"UNSAT in {elapsed:.2f}s for mode '{meta['mode']}' (Q <= {meta['Q']}).")
         else:
             print(f"Stopped / Timeout after {elapsed:.2f}s (exit code {proc.returncode}).")
     else:
@@ -595,7 +596,7 @@ def cmd_direct_sat(args) -> None:
             }, indent=2))
             print(f"SAT in {elapsed:.2f}s! Verified={ok} (uncov={uncov})\nQueens: {queens}")
         elif res is False:
-            print(f"UNSAT PROVED in {elapsed:.2f}s! (gamma({meta['M']}x{meta['N']}) > {meta['Q']})")
+            print(f"UNSAT in {elapsed:.2f}s for mode '{meta['mode']}' (Q <= {meta['Q']}).")
         else:
             print(f"Timeout after {elapsed:.2f}s.")
         s.delete()
@@ -656,7 +657,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
 
     p_sc = sub.add_parser("sample-cubes", help="Resumable parallel Cube-and-Conquer sampling / solving")
-    p_sc.add_argument("--work", type=str, default="work_24x34_Q16", help="Work directory created by generate_model.py")
+    p_sc.add_argument("--work", type=str, default="runs/v1-general", help="Work directory created by generate_model.py")
     p_sc.add_argument("--workers", type=int, default=os.cpu_count() or 12, help="Parallel worker processes")
     p_sc.add_argument("--max-cubes", type=int, default=100, help="Target number of cubes to complete (0 = ALL cubes)")
     p_sc.add_argument("--cube-timeout", type=float, default=120.0, help="Per-cube timeout in seconds (default: 120s)")
@@ -666,18 +667,18 @@ def main():
     p_sc.add_argument("--report-every", type=int, default=5, help="Print progress every N completed cubes")
 
     p_ds = sub.add_parser("direct-sat", help="Run SAT solver directly on full model.cnf")
-    p_ds.add_argument("--work", type=str, default="work_24x34_Q16")
+    p_ds.add_argument("--work", type=str, default="runs/v1-general")
     p_ds.add_argument("--time-limit", type=float, default=3600.0, help="Time limit in seconds (default: 3600s)")
     p_ds.add_argument("--solver", type=str, default="auto", help="SAT solver: auto, cadical, kissat, pysat")
 
     p_dm = sub.add_parser("direct-mip", help="Run MIP solver (HiGHS/Gurobi/CBC) directly on model.lp")
-    p_dm.add_argument("--work", type=str, default="work_24x34_Q16")
+    p_dm.add_argument("--work", type=str, default="runs/v1-general")
     p_dm.add_argument("--workers", type=int, default=os.cpu_count() or 12)
     p_dm.add_argument("--time-limit", type=float, default=3600.0)
     p_dm.add_argument("--solver", type=str, default="auto", help="MIP solver: auto, highs, highspy, gurobi_cl, cbc")
 
     p_st = sub.add_parser("status", help="Show progress and live runtime projection")
-    p_st.add_argument("--work", type=str, default="work_24x34_Q16")
+    p_st.add_argument("--work", type=str, default="runs/v1-general")
 
     args = p.parse_args()
     if args.cmd == "sample-cubes":
